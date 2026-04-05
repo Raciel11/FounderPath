@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FounderPath — Your Roadmap to Business Success</title>
+  <meta name="description" content="Everything you need to start your business in the USA. Licenses, where to sell, how to get clients — all in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #f59e0b;
+      --dark: #0f172a;
+      --gray: #64748b;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta {
+      background: var(--primary);
+      color: white !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--primary-dark) !important; color: white !important; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white;
+      padding: 5rem 2rem 6rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 50%, rgba(37,99,235,0.3) 0%, transparent 70%);
+    }
+    .hero-inner { max-width: 760px; margin: 0 auto; position: relative; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245,158,11,0.15);
+      border: 1px solid rgba(245,158,11,0.4);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      letter-spacing: -1px;
+    }
+    .hero h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--dark);
+    }
+    .btn-primary:hover { background: #d97706; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+    /* STATS */
+    .stats {
+      background: var(--primary);
+      padding: 2rem;
+    }
+    .stats-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: white;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 0.2rem;
+    }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.75rem;
+    }
+    .section-sub {
+      color: var(--gray);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* STEPS */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .step-card {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .step-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); transform: translateY(-2px); }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: white;
+      font-weight: 800;
+      font-size: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+    .step-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .step-card p { color: var(--gray); font-size: 0.9rem; }
+    .step-card a {
+      display: inline-block;
+      margin-top: 0.75rem;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .step-card a:hover { text-decoration: underline; }
+
+    /* WHERE TO SELL */
+    .sell-bg { background: var(--light); }
+    .sell-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .sell-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: box-shadow 0.2s;
+    }
+    .sell-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+    .sell-icon {
+      font-size: 2rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .sell-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .sell-card p { color: var(--gray); font-size: 0.85rem; }
+    .sell-card a {
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* CLIENTS */
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .client-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .client-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--primary);
+    }
+    .client-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .client-card ul {
+      padding-left: 1.2rem;
+      color: var(--gray);
+      font-size: 0.88rem;
+    }
+    .client-card ul li { margin-bottom: 0.3rem; }
+
+    /* RESOURCES */
+    .resources-bg { background: var(--light); }
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .resource-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      text-decoration: none;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: all 0.2s;
+    }
+    .resource-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 16px rgba(37,99,235,0.1);
+      transform: translateY(-1px);
+    }
+    .resource-icon { font-size: 1.75rem; flex-shrink: 0; }
+    .resource-card h4 { font-size: 0.9rem; font-weight: 700; }
+    .resource-card p { font-size: 0.8rem; color: var(--gray); margin-top: 0.1rem; }
+    .resource-arrow { margin-left: auto; color: var(--primary); font-size: 1.1rem; }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: white;
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+    .cta-section h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+    .cta-section p {
+      color: rgba(255,255,255,0.7);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+    }
+    footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+    footer strong { color: white; }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .stats-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">Founder<span>Path</span></a>
+    <ul class="nav-links">
+      <li><a href="#register">Register</a></li>
+      <li><a href="#sell">Where to Sell</a></li>
+      <li><a href="#clients">Get Clients</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#resources" class="nav-cta">Get Started →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🇺🇸 Built for USA Entrepreneurs</div>
+    <h1>Your Roadmap to<br><em>Starting a Business</em> in the USA</h1>
+    <p>Stop Googling for hours. Everything you need — licenses, places to sell, and how to get clients — all in one place.</p>
+    <div class="hero-btns">
+      <a href="#register" class="btn btn-primary">Start Your Business →</a>
+      <a href="#sell" class="btn btn-outline">Where to Sell</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Resources & Direct Links</div>
+    </div>
+    <div>
+      <div class="stat-num">$0</div>
+      <div class="stat-label">Cost to Use FounderPath</div>
+    </div>
+    <div>
+      <div class="stat-num">3</div>
+      <div class="stat-label">Simple Steps to Launch</div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<section id="register">
+  <div class="section-inner">
+    <span class="section-tag">Step 1</span>
+    <h2 class="section-title">Register Your Business</h2>
+    <p class="section-sub">Everything you need to make your business official — from choosing a structure to getting your EIN.</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Choose Your Business Structure</h3>
+        <p>Sole proprietor, LLC, or Corporation? Each has different tax and liability implications. Most small businesses start with an LLC.</p>
+        <a href="https://www.sba.gov/business-guide/launch-your-business/choose-business-structure" target="_blank" rel="noopener">Learn more at SBA.gov →</a>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Form Your LLC</h3>
+        <p>File your Articles of Organization with your state. Fees vary by state ($50–$500). Georgia fee is $100.</p>
+        <a href="https://sos.ga.gov/how-to-guides/how-guide-forming-georgia-llc" target="_blank" rel="noopener">Georgia LLC Filing →</a>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Get Your EIN (Free)</h3>
+        <p>Your Employer Identification Number is like a Social Security number for your business. Apply free directly with the IRS — never pay for this.</p>
+        <a href="https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online" target="_blank" rel="noopener">Apply Free at IRS.gov →</a>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>Business Licenses & Permits</h3>
+        <p>Requirements vary by city, county, and state. Check what your specific business needs — food vendors have different rules than service providers.</p>
+        <a href="https://www.sba.gov/business-guide/launch-your-business/apply-licenses-permits" target="_blank" rel="noopener">Find Your Licenses →</a>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <h3>Open a Business Bank Account</h3>
+        <p>Keep personal and business finances separate from day one. Many banks offer free business checking for LLCs.</p>
+        <a href="https://www.chase.com/business/banking/checking" target="_blank" rel="noopener">Chase Business Checking →</a>
+      </div>
+      <div class="step-card">
+        <div class="step-num">6</div>
+        <h3>Registered Agent</h3>
+        <p>Georgia requires a registered agent. You can be your own or use a service. Northwest Registered Agent offers the first year free.</p>
+        <a href="https://www.northwestregisteredagent.com/" target="_blank" rel="noopener">Northwest Registered Agent →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHERE TO SELL -->
+<section id="sell" class="sell-bg">
+  <div class="section-inner">
+    <span class="section-tag">Step 2</span>
+    <h2 class="section-title">Where to Sell Your Products</h2>
+    <p class="section-sub">Whether you sell food, crafts, services, or digital products — here are your best options.</p>
+    <div class="sell-grid">
+      <div class="sell-card">
+        <div class="sell-icon">🏪</div>
+        <div>
+          <h3>Local Farmers Markets</h3>
+          <p>Perfect for food, crafts, and handmade goods. Low entry cost and direct customer contact.</p>
+          <a href="https://www.localharvest.org/farmers-markets/" target="_blank" rel="noopener">Find Markets Near You →</a>
+        </div>
+      </div>
+      <div class="sell-card">
+        <div class="sell-icon">🛍️</div>
+        <div>
+          <h3>Etsy</h3>
+          <p>Best for handmade, vintage, and craft products. Millions of buyers ready to purchase.</p>
+          <a href="https://www.etsy.com/sell" target="_blank" rel="noopener">Sell on Etsy →</a>
+        </div>
+      </div>
+      <div class="sell-card">
+        <div class="sell-icon">📦</div>
+        <div>
+          <h3>Amazon Marketplace</h3>
+          <p>Reach millions of customers. Best for physical products with consistent supply.</p>
+          <a href="https://sell.amazon.com" target="_blank" rel="noopener">Sell on Amazon →</a>
+        </div>
+      </div>
+      <div class="sell-card">
+        <div class="sell-icon">👥</div>
+        <div>
+          <h3>Facebook Marketplace</h3>
+          <p>Free to list. Great for local sales of products and services without shipping hassle.</p>
+          <a href="https://www.facebook.com/marketplace/create/item" target="_blank" rel="noopener">List on Facebook →</a>
+        </div>
+      </div>
+      <div class="sell-card">
+        <div class="sell-icon">🏬</div>
+        <div>
+          <h3>Flea Markets & Swap Meets</h3>
+          <p>Low booth fees, high foot traffic. Great for physical products and food vendors.</p>
+          <a href="https://www.fleamarketzone.com/georgia/" target="_blank" rel="noopener">Georgia Flea Markets →</a>
+        </div>
+      </div>
+      <div class="sell-card">
+        <div class="sell-icon">🛒</div>
+        <div>
+          <h3>Your Own Website</h3>
+          <p>Own your customer relationship. Use Shopify (14-day free trial) or WooCommerce (free).</p>
+          <a href="https://www.shopify.com/free-trial" target="_blank" rel="noopener">Try Shopify Free →</a>
+        </div>
+      </div>
+      <div class="sell-card">
+        <div class="sell-icon">🍽️</div>
+        <div>
+          <h3>Local Restaurants & Cafés</h3>
+          <p>Wholesale your food products to local restaurants. Recurring orders, predictable income.</p>
+          <a href="https://www.yelp.com/search?find_desc=restaurants&find_loc=Georgia" target="_blank" rel="noopener">Find Restaurants in GA →</a>
+        </div>
+      </div>
+      <div class="sell-card">
+        <div class="sell-icon">📱</div>
+        <div>
+          <h3>Instagram & TikTok Shop</h3>
+          <p>Sell directly through social media. Ideal for food, clothing, beauty, and lifestyle products.</p>
+          <a href="https://business.instagram.com/shopping" target="_blank" rel="noopener">Set Up Instagram Shop →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GET CLIENTS -->
+<section id="clients">
+  <div class="section-inner">
+    <span class="section-tag">Step 3</span>
+    <h2 class="section-title">How to Get Your First Clients</h2>
+    <p class="section-sub">You don't need a big budget to land your first customers. Here's what actually works.</p>
+    <div class="clients-grid">
+      <div class="client-card">
+        <h3>🎯 Local Outreach</h3>
+        <ul>
+          <li>Walk into local businesses and introduce yourself</li>
+          <li>Bring samples (food) or a portfolio (services)</li>
+          <li>Leave a simple flyer with your contact info</li>
+          <li>Follow up within 48 hours by phone or email</li>
+        </ul>
+      </div>
+      <div class="client-card">
+        <h3>📣 Social Media (Free)</h3>
+        <ul>
+          <li>Post daily on Facebook, Instagram, and TikTok</li>
+          <li>Join local Facebook community groups</li>
+          <li>Ask satisfied customers for a post/share</li>
+          <li>Use local hashtags (#Atlanta, #GeorgiaEats)</li>
+        </ul>
+      </div>
+      <div class="client-card">
+        <h3>🔍 Google My Business</h3>
+        <ul>
+          <li>Create your free Google Business Profile</li>
+          <li>Add photos, hours, and your services</li>
+          <li>Ask every customer for a Google review</li>
+          <li>Shows up when people search locally</li>
+        </ul>
+      </div>
+      <div class="client-card">
+        <h3>🤝 Referral Network</h3>
+        <ul>
+          <li>Tell every friend and family member what you do</li>
+          <li>Offer a referral discount (10% off for every referral)</li>
+          <li>Partner with complementary businesses</li>
+          <li>Join your local Chamber of Commerce</li>
+        </ul>
+      </div>
+      <div class="client-card">
+        <h3>📧 Email Marketing (Free)</h3>
+        <ul>
+          <li>Collect emails from every customer</li>
+          <li>Use Mailchimp (free up to 500 contacts)</li>
+          <li>Send weekly or monthly updates and offers</li>
+          <li>Email converts 40x better than social media</li>
+        </ul>
+      </div>
+      <div class="client-card">
+        <h3>📋 Nextdoor & Community Apps</h3>
+        <ul>
+          <li>List your business on Nextdoor for free</li>
+          <li>Post in neighborhood groups on Facebook</li>
+          <li>Sponsor local events and community markets</li>
+          <li>Build word-of-mouth in your zip code</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources" class="resources-bg">
+  <div class="section-inner">
+    <span class="section-tag">Tools & Resources</span>
+    <h2 class="section-title">Free Tools to Run Your Business</h2>
+    <p class="section-sub">Save money with these free and low-cost tools used by thousands of small business owners.</p>
+    <div class="resources-grid">
+      <a href="https://www.canva.com" target="_blank" rel="noopener" class="resource-card">
+        <span class="resource-icon">🎨</span>
+        <div>
+          <h4>Canva</h4>
+          <p>Free design for logos, flyers & social media</p>
+        </div>
+        <span class="resource-arrow">→</span>
+      </a>
+      <a href="https://mailchimp.com" target="_blank" rel="noopener" class="resource-card">
+        <span class="resource-icon">📧</span>
+        <div>
+          <h4>Mailchimp</h4>
+          <p>Free email marketing up to 500 contacts</p>
+        </div>
+        <span class="resource-arrow">→</span>
+      </a>
+      <a href="https://business.google.com" target="_blank" rel="noopener" class="resource-card">
+        <span class="resource-icon">📍</span>
+        <div>
+          <h4>Google Business</h4>
+          <p>Free local listing that appears on Google Maps</p>
+        </div>
+        <span class="resource-arrow">→</span>
+      </a>
+      <a href="https://www.wave.com" target="_blank" rel="noopener" class="resource-card">
+        <span class="resource-icon">💰</span>
+        <div>
+          <h4>Wave Accounting</h4>
+          <p>Free invoicing and bookkeeping for small business</p>
+        </div>
+        <span class="resource-arrow">→</span>
+      </a>
+      <a href="https://squareup.com" target="_blank" rel="noopener" class="resource-card">
+        <span class="resource-icon">💳</span>
+        <div>
+          <h4>Square</h4>
+          <p>Accept payments anywhere — free card reader</p>
+        </div>
+        <span class="resource-arrow">→</span>
+      </a>
+      <a href="https://www.score.org" target="_blank" rel="noopener" class="resource-card">
+        <span class="resource-icon">🧠</span>
+        <div>
+          <h4>SCORE Mentorship</h4>
+          <p>Free business mentoring from retired executives</p>
+        </div>
+        <span class="resource-arrow">→</span>
+      </a>
+      <a href="https://www.sba.gov/local-assistance" target="_blank" rel="noopener" class="resource-card">
+        <span class="resource-icon">🏛️</span>
+        <div>
+          <h4>SBA Local Help</h4>
+          <p>Free counseling and resources in your area</p>
+        </div>
+        <span class="resource-arrow">→</span>
+      </a>
+      <a href="https://www.irs.gov/businesses/small-businesses-self-employed" target="_blank" rel="noopener" class="resource-card">
+        <span class="resource-icon">📑</span>
+        <div>
+          <h4>IRS Small Business</h4>
+          <p>Official tax guide for small business owners</p>
+        </div>
+        <span class="resource-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to Start Your Business?</h2>
+  <p>You have everything you need right here. Take the first step today.</p>
+  <a href="#register" class="btn btn-primary">Get Started — It's Free →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>FounderPath</strong> — Your Roadmap to Business Success in the USA</p>
+  <p style="margin-top:0.5rem;">Built for entrepreneurs. Free forever. &nbsp;|&nbsp; <a href="#">Contact</a></p>
+</footer>
+
+</body>
+</html>
